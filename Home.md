@@ -1,0 +1,1 @@
+Wiki do projeto TechNova Pedidos. Pagina inicial criada para receber a documentacao do projeto-piloto de adocao da Cultura DevOps.
