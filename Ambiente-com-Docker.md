@@ -44,6 +44,27 @@ Decisões aplicadas:
 - **`HEALTHCHECK`**: o próprio Docker consulta `/api/health` e marca o container como `unhealthy` se a aplicação parar de responder.
 - **`.dockerignore`**: impede que `node_modules`, `.git` e os testes entrem na imagem.
 
+## Credenciais do banco
+
+As credenciais do PostgreSQL vêm de variáveis de ambiente, lidas do arquivo `.env` — que **não é versionado**. O repositório traz apenas o modelo:
+
+```bash
+cp .env.example .env             # antes de subir o ambiente pela primeira vez
+```
+
+Os valores do `.env.example` são o padrão de desenvolvimento e existem para que o ambiente suba sem configuração prévia. Em produção, o `.env` é obrigatório e deve conter credenciais próprias.
+
+> O PostgreSQL grava as credenciais no volume na primeira inicialização. Se você alterar a senha depois de já ter subido o ambiente, é preciso recriar o volume com `docker compose down -v`, caso contrário a API passa a receber recusa de conexão.
+
+## Imagem publicada
+
+A cada integração na `main`, o pipeline publica a imagem validada no GitHub Container Registry. Para executar sem clonar o repositório:
+
+```bash
+docker pull ghcr.io/jlucasfaria/technova-pedidos:latest
+docker run -d -p 3000:3000 ghcr.io/jlucasfaria/technova-pedidos:latest
+```
+
 ## Comandos do dia a dia
 
 ```bash
@@ -66,7 +87,7 @@ curl http://localhost:3000/api/health
 {
   "status": "ok",
   "servico": "technova-pedidos",
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "banco": { "modo": "postgres", "conectado": true },
   "horario": "2026-09-07T20:45:12.331Z"
 }

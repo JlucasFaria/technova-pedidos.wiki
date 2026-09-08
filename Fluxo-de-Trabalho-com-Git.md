@@ -13,12 +13,16 @@ main                          versão estável, pronta para produção
       ├── feature/pipeline-ci
       ├── feature/documentacao
       ├── fix/execucao-dos-testes-na-ci
-      └── chore/atualizar-actions
+      ├── chore/atualizar-actions
+      ├── fix/seguranca-e-validacao
+      ├── ci/testes-com-postgres
+      ├── ci/entrega-continua
+      └── chore/seguranca-do-repositorio
 ```
 
 | Branch | Regra |
 |---|---|
-| `main` | Ninguém commita diretamente. Recebe código apenas por Pull Request vindo de `desenvolvimento`. |
+| `main` | Ninguém commita diretamente. Recebe código apenas por Pull Request vindo de `desenvolvimento`. A regra é **imposta pelo GitHub**: a branch é protegida, exige Pull Request, exige as cinco verificações do pipeline em verde e bloqueia `force push` e exclusão. |
 | `desenvolvimento` | Recebe as funcionalidades já testadas. É a partir dela que as novas branches nascem. |
 | `feature/*`, `fix/*`, `chore/*` | Uma branch por tarefa, sempre ligada a uma Issue. |
 
